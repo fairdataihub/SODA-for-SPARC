@@ -482,7 +482,15 @@ def create_new_dataset(datasetname, accountname):
             if ds["content"]["name"] == datasetname:
                 abort(400, "Dataset name already exists")
 
-        r = requests.post(f"{PENNSIEVE_URL}/datasets", headers=create_request_headers(get_access_token()), json={"name": datasetname})
+        r = requests.post(f"{PENNSIEVE_URL}/datasets", headers=create_request_headers("abscedjkejeje"), json={"name": datasetname})
+
+        if not r.ok:
+            namespace_logger.error(
+                "Pennsieve dataset creation failed: status=%s body=%s",
+                r.status_code,
+                r.text[:2000],  # Bound the log entry
+            )
+        
         r.raise_for_status()
         ds_id = r.json()['content']['id']
         int_id = r.json()['content']['intId']
