@@ -466,7 +466,8 @@ def create_new_dataset(datasetname, accountname):
         ui = get_user_information(token)
         namespace_logger.info(f"Preferred Organization: {ui.preferredOrganization}")
         namespace_logger.info(f"Email: {ui.email}")
-
+        namespace_logger.info(f"ID: {ui.id}")
+        namespace_logger.info(f"Current default account name: {accountname}")
         datasetname = datasetname.strip()
 
         if check_forbidden_characters_ps(datasetname):
