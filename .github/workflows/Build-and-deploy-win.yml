@@ -6,7 +6,7 @@ on:
     branches:
       - main
       - staging
-      - restart-server-subscriber-tweaks
+      - 403-logging
 jobs:
   deploy-on-windows:
     runs-on: windows-latest
