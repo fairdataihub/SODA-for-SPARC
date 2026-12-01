@@ -498,7 +498,7 @@ def create_new_dataset(datasetname, accountname):
             namespace_logger.error(
                 "Pennsieve dataset creation failed: status=%s body=%s",
                 r.status_code,
-                r.text[:2000],  # Bound the log entry
+                r.text[:4000],  # Bound the log entry
             )
         
         r.raise_for_status()
