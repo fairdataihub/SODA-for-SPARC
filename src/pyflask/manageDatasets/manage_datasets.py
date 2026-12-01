@@ -12,10 +12,8 @@ from os.path import (
     expanduser,
     dirname
 )
-import time
 import shutil
 from configparser import ConfigParser
-import re
 
 # from pennsieve2.pennsieve import Pennsieve
 from threading import Thread
@@ -458,6 +456,17 @@ def create_new_dataset(datasetname, accountname):
         Creates dataset for the account specified
     """
     try:
+
+        try:
+            token = get_access_token()
+        except Exception as e:
+            abort(400, "Please select a valid Pennsieve account.")
+
+
+        ui = get_user_information(token)
+        namespace_logger.info(f"Preferred Organization: {ui.preferredOrganization}")
+        namespace_logger.info(f"Email: {ui.email}")
+
         datasetname = datasetname.strip()
 
         if check_forbidden_characters_ps(datasetname):
@@ -499,6 +508,9 @@ def create_new_dataset(datasetname, accountname):
 
     except Exception as e:
         raise e
+
+
+
 
 def ps_rename_dataset(accountname, current_dataset_name, renamed_dataset_name):
     """
