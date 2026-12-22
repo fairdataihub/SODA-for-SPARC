@@ -78,7 +78,7 @@
     "immer": "^10.0.4",
     "ini": "^4.1.1",
     "intro.js": "^7.2.0",
-    "jimp": "^0.22.10",
+    "jimp": "^2.3.1",
     "jquery": "3.6.0",
     "jscodeshift": "^17.1.2",
     "jspreadsheet": "^10.3.3",
